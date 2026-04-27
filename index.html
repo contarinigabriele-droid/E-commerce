@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aitycons — Tech & Automation Lab</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="alternate icon" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1904,7 +1907,7 @@
                 sku: "AIT-T700-ABS-001",
                 category: "Tenere 700",
                 tags: ["ABS", "Tenere 700", "Stampa 3D", "Ricambio", "Off-road"],
-                shipping: "Spedizione gratuita in Italia. Consegna in 5-7 giorni lavorativi.",
+                shipping: "Costi e tempi di spedizione concordati in chat dopo l'invio dell'ordine.",
                 returns: "Reso gratuito entro 14 giorni dalla consegna se il prodotto non è stato installato."
             },
             {
@@ -1946,7 +1949,7 @@
                 sku: "AIT-T700-DEF-001",
                 category: "Tenere 700",
                 tags: ["Deflettore", "Tenere 700", "Stampa 3D", "Accessorio", "Comfort", "Aerodinamica"],
-                shipping: "Spedizione gratuita in Italia. Consegna in 5-7 giorni lavorativi.",
+                shipping: "Costi e tempi di spedizione concordati in chat dopo l'invio dell'ordine.",
                 returns: "Reso gratuito entro 14 giorni dalla consegna se il prodotto non è stato installato."
             },
             {
@@ -1988,7 +1991,7 @@
                 sku: "AIT-T700-CPG-001",
                 category: "Tenere 700",
                 tags: ["Copri-pignone", "Tenere 700", "Stampa 3D", "Trasmissione", "Off-road", "Ricambio"],
-                shipping: "Spedizione gratuita in Italia. Consegna in 5-7 giorni lavorativi.",
+                shipping: "Costi e tempi di spedizione concordati in chat dopo l'invio dell'ordine.",
                 returns: "Reso gratuito entro 14 giorni dalla consegna se il prodotto non è stato installato."
             }
         ];
@@ -2207,10 +2210,23 @@
         // ============================================
         // CART PAGE COMPONENT
         // ============================================
+        const WHATSAPP_NUMBER = '393451114861';
+
         function CartPage({ cart, onUpdateQuantity, onRemove, onClearCart, onCheckout }) {
-            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-            const shipping = subtotal > 50 ? 0 : 9.90;
-            const total = subtotal + shipping;
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            const sendOrderToWhatsApp = () => {
+                const lines = cart.map(item =>
+                    `• ${item.name} — €${item.price.toFixed(2)} × ${item.quantity}`
+                ).join('\n');
+                const message =
+                    `Ciao Aitycons! 👋\n\n` +
+                    `Vorrei ordinare:\n\n${lines}\n\n` +
+                    `Totale prodotti: €${total.toFixed(2)}\n\n` +
+                    `Mi confermi disponibilità, costo di spedizione e modalità di pagamento? Grazie!`;
+                const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+                window.open(url, '_blank', 'noopener,noreferrer');
+            };
 
             if (cart.length === 0) {
                 return (
@@ -2250,25 +2266,15 @@
                             </div>
                             <div className="cart-summary">
                                 <h2>Riepilogo</h2>
-                                <div className="summary-row">
-                                    <span>Subtotale</span>
-                                    <span>€{subtotal.toFixed(2)}</span>
-                                </div>
-                                <div className="summary-row">
-                                    <span>Spedizione</span>
-                                    <span>{shipping === 0 ? 'Gratis' : `€${shipping.toFixed(2)}`}</span>
-                                </div>
-                                {subtotal < 50 && (
-                                    <p style={{fontSize: '0.85rem', color: 'var(--accent-cyan)', marginTop: '10px'}}>
-                                        🚚 Spedizione gratuita per ordini superiori a €50
-                                    </p>
-                                )}
                                 <div className="summary-row total">
-                                    <span>Totale</span>
+                                    <span>Totale prodotti</span>
                                     <span className="value">€{total.toFixed(2)}</span>
                                 </div>
-                                <button className="btn btn-primary">
-                                    💳 Procedi al Checkout
+                                <p style={{fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '10px', marginBottom: '15px'}}>
+                                    Spedizione e pagamento vengono concordati direttamente in chat dopo l'invio dell'ordine.
+                                </p>
+                                <button className="btn btn-primary" onClick={sendOrderToWhatsApp}>
+                                    📲 Invia ordine su WhatsApp
                                 </button>
                                 <button className="btn btn-secondary" onClick={onCheckout}>
                                     ← Continua Shopping
@@ -2333,30 +2339,29 @@
                                 </div>
                                 <div className="info-card">
                                     <div className="icon">🚚</div>
-                                    <h3>Spedizione Gratuita</h3>
-                                    <p>Per ordini superiori a €50</p>
+                                    <h3>Spedizione</h3>
+                                    <p>Costi e tempi concordati in chat dopo l'ordine</p>
                                 </div>
                                 <div className="info-card">
-                                    <div className="icon">💳</div>
-                                    <h3>Pagamenti Sicuri</h3>
-                                    <p>Carta di credito, PayPal e Bonifico</p>
-                                </div>
-                                <div className="info-card">
-                                    <div className="icon">📦</div>
-                                    <h3>Reso 14 Giorni</h3>
-                                    <p>Diritto di recesso entro 14 giorni</p>
+                                    <div className="icon">💬</div>
+                                    <h3>Ordini su WhatsApp</h3>
+                                    <p>Ti rispondiamo personalmente con dettagli e pagamento</p>
                                 </div>
                             </div>
 
-                            <h2 style={{marginTop: '40px'}}>📞 Contatti</h2>
-                            <p><strong>Email:</strong> info@techstore.local<br/>
-                            <strong>Telefono:</strong> +39 02 1234567<br/>
-                            <strong>Indirizzo:</strong> Via Roma 123, Milano, Italia</p>
-
-                            <h2 style={{marginTop: '40px'}}>⏰ Orari</h2>
-                            <p>Lun-Ven: 9:00 - 18:00<br/>
-                            Sabato: 10:00 - 14:00<br/>
-                            Domenica: Chiuso</p>
+                            <h2 style={{marginTop: '40px'}}>📞 Contattaci</h2>
+                            <p>Per ordini, informazioni e disponibilità scrivici direttamente su WhatsApp.</p>
+                            <p style={{marginTop: '20px'}}>
+                                <a
+                                    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn btn-primary"
+                                    style={{display: 'inline-block', textDecoration: 'none'}}
+                                >
+                                    💬 Scrivici su WhatsApp
+                                </a>
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -2437,21 +2442,14 @@
                                     <span className="icon">🚚</span>
                                     <div>
                                         <h4>Spedizione</h4>
-                                        <p>{product.shipping || "Spedizione standard in 5-7 giorni lavorativi."}</p>
+                                        <p>{product.shipping || "Costi e tempi di spedizione concordati in chat dopo l'invio dell'ordine."}</p>
                                     </div>
                                 </div>
                                 <div className="pd-shipping-block">
-                                    <span className="icon">🔄</span>
+                                    <span className="icon">💬</span>
                                     <div>
-                                        <h4>Resi e rimborsi</h4>
-                                        <p>{product.returns || "Reso gratuito entro 14 giorni dalla consegna."}</p>
-                                    </div>
-                                </div>
-                                <div className="pd-shipping-block">
-                                    <span className="icon">🛡️</span>
-                                    <div>
-                                        <h4>Garanzia</h4>
-                                        <p>Tutti i nostri prodotti sono coperti da garanzia di 12 mesi. In caso di difetti di fabbricazione, provvediamo alla sostituzione gratuita.</p>
+                                        <h4>Domande sul prodotto?</h4>
+                                        <p>Scrivici su WhatsApp prima dell'acquisto: rispondiamo personalmente.</p>
                                     </div>
                                 </div>
                             </div>
@@ -2983,7 +2981,7 @@
                 printColors: [],
                 customizable: false, printMaterial: 'PETG', printProcess: 'FDM',
                 weight: '', productionTime: '3-5 giorni lavorativi',
-                shipping: 'Spedizione gratuita in Italia. Consegna in 5-7 giorni lavorativi.',
+                shipping: "Costi e tempi di spedizione concordati in chat dopo l'invio dell'ordine.",
                 returns: 'Reso gratuito entro 14 giorni dalla consegna se il prodotto non è stato installato.'
             };
 
@@ -3766,17 +3764,6 @@
                     default: // home
                         return (
                             <div className="page active">
-                                {/* Hero */}
-                                <section className="hero">
-                                    <h1 className="hero-title">Benvenuto nel Nostro Negozio</h1>
-                                    <p className="hero-subtitle">Scopri i migliori prodotti tech del momento con il nostro stile esclusivo</p>
-                                </section>
-
-                                {/* Search */}
-                                <div className="container" style={{marginBottom: '30px'}}>
-                                    <SearchBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
-                                </div>
-
                                 {/* Products */}
                                 <div className="container">
                                     <div className="products-section">

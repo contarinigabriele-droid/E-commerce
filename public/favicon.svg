@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sfondo scuro coerente con il tema del sito -->
+  <rect width="256" height="256" rx="48" fill="#0a0a0f"/>
+
+  <!-- Esagono contorno -->
+  <polygon points="93,32 163,32 198,82 198,174 163,224 93,224 58,174 58,82"
+           fill="none" stroke="url(#g1)" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Lettera "A" stilizzata -->
+  <line x1="94"  y1="190" x2="128" y2="60"  stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
+  <line x1="162" y1="190" x2="128" y2="60"  stroke="url(#g1)" stroke-width="8" stroke-linecap="round"/>
+  <line x1="105" y1="140" x2="151" y2="140" stroke="url(#g2)" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Nodi circuitali -->
+  <circle cx="128" cy="60"  r="7" fill="url(#g2)"/>
+  <circle cx="105" cy="140" r="6" fill="url(#g2)"/>
+  <circle cx="151" cy="140" r="6" fill="url(#g2)"/>
+  <circle cx="94"  cy="190" r="6" fill="#3b82f6"/>
+  <circle cx="162" cy="190" r="6" fill="#a855f7"/>
+</svg>
